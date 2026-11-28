@@ -5,3 +5,15 @@ Jalankan: `npm install && npm run dev` → http://localhost:3000
 - State: loading skeleton, empty, error (coba lagi), success (toast); validasi form dengan label permanen
 - Data dummy di `lib/data.ts` & `lib/store.tsx` (siap diganti API)
 - Uji responsif di 360, 768, 1280 px; jalankan Lighthouse Accessibility (target ≥ 90)
+
+
+    ## Pengelolaan SCM
+
+    Proyek TripTrove dikelola menggunakan Git dan GitHub.
+
+    ### Branch
+    - main: branch utama proyek.
+    - development: branch untuk pengembangan fitur.
+
+    ### Versi
+    - v0.1: baseline awal proyek.
