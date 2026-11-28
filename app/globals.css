@@ -1,0 +1,807 @@
+
+/* ========================================
+   1. VARIABEL WARNA DAN TEMA
+======================================== */
+:root {
+  --bg: #fff3f8;
+  --ink: #2a1320;
+  --mute: #7d5a6d;
+  --blue: #c2185b;
+  --blue-l: #fde4f0;
+  --line: #f6d5e5;
+  --card: #fff;
+  --glass: rgba(255, 255, 255, .9);
+  --err: #c0261d;
+  --sh: 0 6px 18px -10px rgba(194, 24, 91, .3);
+  --g: linear-gradient(135deg, #ec4899, #d6246e);
+}
+
+/* Tema gelap */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a0e15;
+    --ink: #fdeef6;
+    --mute: #d0a9bd;
+    --blue: #ff7ab8;
+    --blue-l: #3a1828;
+    --line: #3d2230;
+    --card: #24131c;
+    --glass: rgba(36, 19, 28, .9);
+    --err: #ff8a80;
+    --sh: 0 6px 18px -10px #000;
+  }
+}
+
+/* ========================================
+   2. PENGATURAN DASAR
+======================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 80% -10%, #ffd6e8, transparent),
+    var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--font), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  margin: 0 0 .75rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 .5rem;
+}
+
+p {
+  margin: .25rem 0;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  background: #fff;
+  color: #000;
+  padding: .5rem;
+  z-index: 20;
+}
+
+/* ========================================
+   3. LAYOUT UTAMA
+======================================== */
+.shell {
+  min-height: 100dvh;
+  padding-bottom: 96px;
+}
+
+.main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: .9rem;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: var(--sh);
+}
+
+/* ========================================
+   4. NAVIGASI
+======================================== */
+.nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 2px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--sh);
+  z-index: 10;
+  padding: 6px;
+}
+
+.nav .brand,
+.navfoot {
+  display: none;
+}
+
+.nav a {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: .68rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--mute);
+  border-radius: 18px;
+}
+
+.nav a.on {
+  color: #fff;
+  background: var(--g);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .5rem;
+  font-weight: 600;
+}
+
+/* ========================================
+   5. KARTU TIKET TRIP
+======================================== */
+.ticket {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--g);
+  border: 0;
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 16px 36px -16px rgba(214, 36, 110, .65);
+}
+
+.ticket::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  right: -50px;
+  top: -70px;
+}
+
+.ticket > * {
+  position: relative;
+}
+
+.ticket h2 {
+  margin: .7rem 0 .2rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  max-width: 15em;
+  line-height: 1.2;
+}
+
+.ticket p {
+  max-width: 34em;
+  opacity: .95;
+}
+
+.chip {
+  display: inline-block;
+  padding: .15rem .8rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .22);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.perf {
+  border-top: 2px dashed rgba(255, 255, 255, .55);
+  margin: 1.1rem -1.3rem;
+  position: relative;
+}
+
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.perf::before {
+  left: -13px;
+}
+
+.perf::after {
+  right: -13px;
+}
+
+.tfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+/* ========================================
+   6. MENU CEPAT DAN STATISTIK
+======================================== */
+.quick {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .8rem;
+  margin-bottom: 1rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 1rem .5rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  transition: transform .15s;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+}
+
+.ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--blue-l);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .8rem;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: .75rem .9rem;
+  font-size: .82rem;
+  color: var(--mute);
+  box-shadow: var(--sh);
+}
+
+.stat b {
+  display: block;
+  font-size: 1.5rem;
+  letter-spacing: -.03em;
+  color: var(--blue);
+}
+
+/* ========================================
+   7. KARTU TEMPAT DAN KONDISI KOSONG
+======================================== */
+.dash {
+  border: 2px dashed #eba8c8;
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(255, 255, 255, .5);
+}
+
+.place {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform .15s;
+}
+
+.place:hover {
+  transform: translateY(-3px);
+}
+
+.empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* ========================================
+   8. TOMBOL
+======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--g);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s, filter .12s;
+}
+
+.btn:hover {
+  filter: brightness(1.07);
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn.sec {
+  background: var(--blue-l);
+  color: var(--blue);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--err);
+  border: 1px solid var(--line);
+}
+
+.ticket .btn {
+  background: #fff;
+  color: #c2185b;
+}
+
+.btn.sm {
+  min-width: 44px;
+  padding: 0 .7rem;
+}
+
+.btn[disabled] {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* ========================================
+   9. FORM DAN VALIDASI
+======================================== */
+label {
+  display: block;
+  font-weight: 600;
+  margin: .8rem 0 .3rem;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 .85rem;
+  font: inherit;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--err);
+}
+
+.err {
+  color: var(--err);
+  font-size: .9rem;
+  margin-top: .25rem;
+}
+
+/* ========================================
+   10. TAB FILTER
+======================================== */
+.tabs {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  padding: .25rem 0 .75rem;
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabs button[aria-selected="true"],
+.tabs button.act {
+  background: var(--g);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ========================================
+   11. ITINERARY DAN DAFTAR TEMPAT
+======================================== */
+.stop {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stop .n {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--blue-l);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+
+.stop .t {
+  flex: 1;
+  min-width: 140px;
+}
+
+.row {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   12. PROGRES ANGGARAN
+======================================== */
+.bar {
+  height: 14px;
+  background: var(--blue-l);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--g);
+  border-radius: 99px;
+}
+
+.bar.over i {
+  background: var(--err);
+}
+
+/* ========================================
+   13. LOADING DAN NOTIFIKASI
+======================================== */
+.skel {
+  height: 80px;
+  border-radius: 16px;
+  margin: .6rem 0;
+  background: linear-gradient(
+    90deg,
+    var(--line),
+    var(--card),
+    var(--line)
+  );
+  background-size: 200% 100%;
+  animation: sh 1.2s infinite;
+}
+
+@keyframes sh {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 100px;
+  transform: translate(-50%, 20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: .7rem 1.2rem;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+  max-width: 90vw;
+  font-weight: 600;
+  z-index: 30;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ========================================
+   14. PETA RUTE
+======================================== */
+.map {
+  width: 100%;
+  height: auto;
+  background: var(--blue-l);
+  border-radius: 14px;
+}
+
+/* ========================================
+   15. GAMBAR TEMPAT
+======================================== */
+.thumb {
+  overflow: hidden;
+  height: 84px;
+  border-radius: 12px;
+  margin-bottom: .6rem;
+  display: grid;
+  place-items: center;
+}
+
+.thumb span {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb.lg {
+  height: 200px;
+  border-radius: 14px;
+}
+
+.thumb.lg span {
+  font-size: 3rem;
+}
+
+.thumb.sm {
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  flex: none;
+}
+
+.thumb.sm span {
+  font-size: 1.2rem;
+}
+
+/* ========================================
+   16. HALAMAN LOGIN DAN DAFTAR
+======================================== */
+.authwrap {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.authcard {
+  width: 100%;
+  max-width: 400px;
+  padding: 1.5rem;
+}
+
+.authbrand {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: .5rem;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--blue-l);
+  padding: 4px;
+  border-radius: 99px;
+  margin: 1rem 0 .25rem;
+}
+
+.seg button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seg button[aria-selected="true"] {
+  background: var(--g);
+  color: #fff;
+}
+
+.pinkchip {
+  background: var(--blue-l);
+  color: var(--blue);
+}
+
+/* ========================================
+   17. AKSESIBILITAS
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   18. RESPONSIVE TABLET DAN LAPTOP
+======================================== */
+@media (min-width: 768px) {
+  .shell {
+    padding: 0 0 0 226px;
+  }
+
+  .nav {
+    top: 14px;
+    bottom: 14px;
+    left: 14px;
+    right: auto;
+    width: 196px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 1.1rem .7rem;
+  }
+
+  .nav .brand {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    background: var(--g);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding: .2rem .8rem 1rem;
+  }
+
+  .nav a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: .75rem;
+    min-height: 44px;
+    padding: 0 .9rem;
+    font-size: .92rem;
+    border-radius: 99px;
+  }
+
+  .navfoot {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-top: auto;
+    padding: 0 .8rem;
+    font-size: .88rem;
+    color: var(--ink);
+  }
+
+  .main {
+    padding: 1.75rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .toast {
+    bottom: 24px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .ticket {
+    padding: 1.6rem 1.7rem;
+  }
+
+  .ticket h2 {
+    font-size: 1.9rem;
+  }
+
+  .perf {
+    margin: 1.2rem -1.7rem;
+  }
+
+  .thumb.lg {
+    height: 260px;
+  }
+
+  .topbar {
+    display: none;
+  }
+}
+
+/* ========================================
+   19. RESPONSIVE LAYAR BESAR
+======================================== */
+@media (min-width: 1280px) {
+  .shell {
+    padding-left: 256px;
+  }
+
+  .nav {
+    width: 226px;
+  }
+
+  .grid.g3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid.g4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
